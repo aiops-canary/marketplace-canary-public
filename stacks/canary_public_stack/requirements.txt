@@ -1,0 +1,2 @@
+# One small package that Koios does not carry, so the stack holds one file.
+crc==8.0.0
