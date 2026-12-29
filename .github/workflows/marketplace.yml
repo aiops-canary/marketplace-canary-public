@@ -6,7 +6,7 @@ on:
 permissions: {}
 jobs:
   marketplace:
-    uses: Ai-Ops-Inc/marketplace-publish/.github/workflows/publish.yml@4096d7902aa8df5ffb9970f7e61550b545286341 # v1.0.0-rc.1
+    uses: Ai-Ops-Inc/marketplace-publish/.github/workflows/publish.yml@99d67454190cda4c911727180690218fdfbbf12e # v1.0.0-rc.2
     permissions:
       contents: read
       id-token: write
