@@ -9,6 +9,6 @@ class CanaryPublicLibrary(ComponentLibrary):
     name = "canary-public-library"
     major = 0
     minor = 1
-    patch = 2
+    patch = 3
     description = "A test of the Ai-OPs Marketplace workflow"
     components = [AddTwo]
