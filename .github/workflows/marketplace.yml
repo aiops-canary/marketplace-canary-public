@@ -16,18 +16,7 @@ jobs:
       # Another builder than the Ai-OPs workflow's, so the draft shows whose file it is.
       - run: pip install "koios-component-builder==1.3.2"
       - run: koios-component-builder export libraries/canary_public_library -o dist --yes
-      # A 1 GB stack of another package, which the portal reads whole and refuses. For v0.1.5 only.
-      - run: |
-          python3 - <<END
-          import base64
-          with open("dist/canary-public-stack-0.1.5.kps", "wb") as f:
-              f.write(base64.b64decode("UEsDBBQAAAAAAAAAnl0UZN0WNgMAQDYDAEArAAAAd2hlZWxzL2NhbmFyeV9maWxsZXItMS4wLjAtcHkzLW5vbmUtYW55LndobFBLAwQUAAAAAAAAAJ5dsMJkWwAAAEAAAABAFgAAAGNhbmFyeV9maWxsZXIvZGF0YS5iaW4="))
-              for _ in range(256):
-                  f.write(bytes(4194304))
-              f.write(base64.b64decode("UEsDBBQAAAAAAAAAnl0AAAAAAAAAAAAAAAAZAAAAY2FuYXJ5X2ZpbGxlci9fX2luaXRfXy5weVBLAwQUAAAAAAAAAJ5dBx4uKDkAAAA5AAAAJgAAAGNhbmFyeV9maWxsZXItMS4wLjAuZGlzdC1pbmZvL01FVEFEQVRBTWV0YWRhdGEtVmVyc2lvbjogMi40Ck5hbWU6IGNhbmFyeV9maWxsZXIKVmVyc2lvbjogMS4wLjAKUEsDBBQAAAAAAAAAnl0u2xs3MwAAADMAAAAjAAAAY2FuYXJ5X2ZpbGxlci0xLjAuMC5kaXN0LWluZm8vV0hFRUxXaGVlbC1WZXJzaW9uOiAxLjAKR2VuZXJhdG9yOiBiZGlzdF93aGVlbCAoMC40NS4xKQpQSwMEFAAAAAAAAACeXQAAAAAAAAAAAAAAACQAAABjYW5hcnlfZmlsbGVyLTEuMC4wLmRpc3QtaW5mby9SRUNPUkRQSwECFAMUAAAAAAAAAJ5dsMJkWwAAAEAAAABAFgAAAAAAAAAAAAAAgAEAAAAAY2FuYXJ5X2ZpbGxlci9kYXRhLmJpblBLAQIUAxQAAAAAAAAAnl0AAAAAAAAAAAAAAAAZAAAAAAAAAAAAAACAATQAAEBjYW5hcnlfZmlsbGVyL19faW5pdF9fLnB5UEsBAhQDFAAAAAAAAACeXQceLig5AAAAOQAAACYAAAAAAAAAAAAAAIABawAAQGNhbmFyeV9maWxsZXItMS4wLjAuZGlzdC1pbmZvL01FVEFEQVRBUEsBAhQDFAAAAAAAAACeXS7bGzczAAAAMwAAACMAAAAAAAAAAAAAAIAB6AAAQGNhbmFyeV9maWxsZXItMS4wLjAuZGlzdC1pbmZvL1dIRUVMUEsBAhQDFAAAAAAAAACeXQAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAIABXAEAQGNhbmFyeV9maWxsZXItMS4wLjAuZGlzdC1pbmZvL1JFQ09SRFBLBQYAAAAABQAFAIIBAACeAQBAAABQSwMEFAAAAAAAAACeXY5c7YSUAQAAlAEAAA0AAABtYW5pZmVzdC5qc29ueyJidW5kbGVfZm9ybWF0X3ZlcnNpb24iOiAiMS4wIiwgIm5hbWUiOiAiY2FuYXJ5LXNpemUtdGVzdCIsICJjcmVhdGVkX2F0IjogIjIwMjYtMTItMzBUMTI6NTM6MjkuMzgzNDc5WiIsICJweXRob25fdmVyc2lvbiI6ICIzLjEyIiwgImJ1aWxkZXJfdmVyc2lvbiI6ICIxLjQuMCIsICJ0YXJnZXRfa29pb3NfdmVyc2lvbiI6ICJ2MS4zLjAiLCAidGFyZ2V0X3BsYXRmb3JtcyI6IFsibWFueWxpbnV4MjAxNF94ODZfNjQiLCAibWFueWxpbnV4MjAxNF9hYXJjaDY0Il0sICJyZXF1aXJlbWVudHMiOiBbInRvb2xzIl0sICJwYWNrYWdlcyI6IFt7Im5hbWUiOiAiY2FuYXJ5X2ZpbGxlciIsICJ2ZXJzaW9uIjogIjEuMC4wIiwgIndoZWVscyI6IFsiY2FuYXJ5X2ZpbGxlci0xLjAuMC1weTMtbm9uZS1hbnkud2hsIl19XX1QSwECFAMUAAAAAAAAAJ5dFGTdFjYDAEA2AwBAKwAAAAAAAAAAAAAAgAEAAAAAd2hlZWxzL2NhbmFyeV9maWxsZXItMS4wLjAtcHkzLW5vbmUtYW55LndobFBLAQIUAxQAAAAAAAAAnl2OXO2ElAEAAJQBAAANAAAAAAAAAAAAAACAAX8DAEBtYW5pZmVzdC5qc29uUEsFBgAAAAACAAIAlAAAAD4FAEAAAA=="))
-          END
-          ls -l dist
-      - run: gh release upload "$TAG" dist/*.kcl dist/*.kps
+      - run: gh release upload "$TAG" dist/*.kcl
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
